@@ -54,3 +54,14 @@ Selects the id and pagetitle of all modResources under the parent _3_ and saves 
 ]]
 [[+json]]
 ```
+
+Selecting from a customPackage and sorting it by its position-field:
+```
+[[migxLoopCollection?
+    &packageName=`customPackage`
+    &classname=`CustomPackage`
+    &tpl=`CustomPackageItem`
+    &sortConfig=`[{"sortby":"position","sortdir":"ASC"}]`
+]]
+```
+_Note: The position-field has to be of type **int**_
