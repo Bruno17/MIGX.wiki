@@ -1,5 +1,3 @@
-# migxLoopCollection
-
 ## Parameters
 
 `$prefix`
@@ -65,3 +63,23 @@ Selecting from a customPackage and sorting it by its position-field:
 ]]
 ```
 _Note: The position-field has to be of type **int** for the sorting to work properly. This is also needed when using the this.renderPositionSelector renderer on such a column._
+
+## Notes
+
+Right now migxLoopCollection is not aware of used media-sources for images in the config. 
+
+To work around this you will need to add an output modifier:
+
+```
+$output = str_replace('./','',$input);
+if ($mediasource = $modx->getObject('sources.modMediaSource',$options)){
+    $output = $mediasource->prepareOutputUrl($output);
+}
+return '/' . $output;
+```
+
+And then call it on your image like: 
+
+```
+[[+image:addmediasourcepath=`2`]]
+```
