@@ -64,4 +64,4 @@ Selecting from a customPackage and sorting it by its position-field:
     &sortConfig=`[{"sortby":"position","sortdir":"ASC"}]`
 ]]
 ```
-_Note: The position-field has to be of type **int**_
+_Note: The position-field has to be of type **int** for the sorting to work properly. This is also needed when using the this.renderPositionSelector renderer on such a column._
