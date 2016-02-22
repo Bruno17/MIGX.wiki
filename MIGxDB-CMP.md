@@ -10,3 +10,5 @@ Notes on the CMP-Creation with MIGxDB:
 ```
 &where=`{"published":"1"}`
 ```
+
+* when creating a migx-package via the migx-packagemanager you must take care of transfering the created files in /core/components/myPackage/* yourself and after transfering creating the tables (best also with the packagemanager) .... OR ... you could use https://github.com/Bruno17/migxElementsManager for this
