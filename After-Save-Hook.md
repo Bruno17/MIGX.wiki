@@ -8,15 +8,23 @@ This get's called when an item is added, useful if you want to update your posit
  * Set the last position on newly saved object
  */
 
+// Get Object & Company
 $object = & $modx->getOption('object',$scriptProperties,null);
+$properties = $modx->getOption('scriptProperties',$scriptProperties,array());
+$postvalues = $modx->getOption('postvalues',$scriptProperties,array());
 
-$q = $modx->newQuery('CustomClass');
-$q->select(array(
-   "max(position)",    
-)); 
-
-$lastPosition = $modx->getValue($q->prepare());
-
-$object->set('position', ++$lastPosition);
-$object->save();
+if ($properties['object_id'] === 'new') {
+    
+    // Ask for last position
+    $q = $modx->newQuery('Clients');
+    $q->select(array(
+       "max(position)",    
+    )); 
+    $lastPosition = $modx->getValue($q->prepare());
+    
+    // Set and Save
+    $object->set('position', ++$lastPosition);
+    $object->save();
+    
+}
 ```
