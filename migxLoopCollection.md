@@ -63,7 +63,7 @@ Selecting from a customPackage and sorting it by its position-field:
 ]]
 ```
 
-Selecting from a customPackage and inserting two additional placeholders via the 'addfields' parameter. This example adds a placeholder called 'field1' with value of 'one' and a placeholder called 'field2' with value of 'two'. These placeholders can then be used in the tpl via the placeholders [[+field1]] and [[+field2]].
+Selecting from a customPackage and inserting two additional placeholders via the 'addfields' parameter. This example adds a placeholder called 'field1' with value of 'one' and a placeholder called 'field2' with value of 'two'. These placeholders can then be used in the tpl via the placeholders \[\[+field1\]\] and \[\[+field2\]\].
 ```
 [[migxLoopCollection?
     &packageName=`customPackage`
