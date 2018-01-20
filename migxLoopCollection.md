@@ -62,6 +62,17 @@ Selecting from a customPackage and sorting it by its position-field:
     &sortConfig=`[{"sortby":"position","sortdir":"ASC"}]`
 ]]
 ```
+
+Selecting from a customPackage and inserting two additional placeholders via the 'addfields' parameter. This example adds a placeholder called 'field1' with value of 'one' and a placeholder called 'field2' with value of 'two'. These placeholders can then be used in the tpl via the placeholders [[+field1]] and [[+field2]].
+```
+[[migxLoopCollection?
+    &packageName=`customPackage`
+    &classname=`CustomPackage`
+    &tpl=`CustomPackageItem`
+    &addfields=`field1:one,field2:two`
+]]
+```
+
 _Note: The position-field has to be of type **int** for the sorting to work properly. This is also needed when using the this.renderPositionSelector renderer on such a column._
 
 ## Notes
